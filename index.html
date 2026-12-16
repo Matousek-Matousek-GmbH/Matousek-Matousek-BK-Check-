@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102d69">
+<title>BK Check · Matousek & Matousek</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
+<style>
+:root{--blue:#102d69;--gold:#f9b000;--ink:#070e20;--panel:#101d38;--white:#f6f8ff;--muted:#b4c1d9;--line:#ffffff29;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--white);font:16px Lato,Arial,sans-serif}button,a,input{font:inherit}button{cursor:pointer}a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+.shell{min-height:100svh;display:flex;flex-direction:column}.bar,.foot{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px clamp(16px,5vw,80px);background:#070e20}.bar{border-bottom:1px solid var(--line)}.foot{border-top:1px solid var(--line)}.brand{display:block;width:clamp(127px,17vw,218px);height:auto}.tools,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.tag{font-size:.83rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}.caption{color:var(--muted);font-size:.9rem}.foot nav{display:flex;gap:8px}.step,.quiet,.primary{border:1px solid var(--line);background:transparent;color:var(--white);border-radius:100px;font-weight:700;text-decoration:none;transition:background .2s,color .2s,border-color .2s}.quiet,.primary{padding:11px 19px;display:inline-flex;justify-content:center}.primary,.step[aria-current]{background:var(--gold);border-color:var(--gold);color:var(--ink)}.quiet:hover,.step:not(:disabled):hover{border-color:var(--gold)}.primary:hover{background:#ffcc50}.step{width:35px;height:35px}.step:disabled,#back:disabled{opacity:.32;cursor:default}
+main{flex:1;display:flex}.slide{flex:1;min-width:0;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,4.5vw,72px) clamp(18px,6vw,100px);background:radial-gradient(ellipse at 78% 5%,#102d69a0,transparent 66%),var(--ink);animation:appear .32s ease both}.slide:before{content:'';position:absolute;z-index:-1;right:-18vw;top:-24vw;width:60vw;aspect-ratio:1;border:1px solid #ffffff15;border-radius:50%;box-shadow:0 0 0 48px #ffffff08,0 0 0 100px #ffffff05;pointer-events:none}
+h1,h2,p{margin:0}h1{font-size:clamp(2.6rem,6.1vw,6.4rem);font-weight:900;line-height:.95;letter-spacing:-.045em}h2{font-weight:900}.intro{display:grid;gap:13px;margin-bottom:clamp(20px,3vw,40px);animation:lift .45s both}.intro p{color:var(--muted);font-size:clamp(1rem,1.7vw,1.32rem)}
+.hero{min-height:530px;background:var(--ink);justify-content:center}.hero:before{display:none}.hero-media,.hero-media img,.hero-media video,.hero-media:after{position:absolute;inset:0;width:100%;height:100%}.hero-media{z-index:-1;overflow:hidden}.hero-media img,.hero-media video{object-fit:cover;object-position:center 43%}.hero-media video{opacity:0;transition:opacity .6s}.hero-media video.playing{opacity:1}.hero-media:after{content:'';background:linear-gradient(90deg,#070e20e8,#070e2060 72%),linear-gradient(0deg,#070e20,transparent 44%)}.hero-copy{position:relative}.hero h1{display:grid;justify-items:start;gap:.12em;margin-bottom:25px;font-size:clamp(2.15rem,6.5vw,7rem);text-transform:uppercase}.hero h1 span{display:block;padding:.06em .2em .1em;background:#102d69ed;border-radius:.12em;animation:lift .65s both;animation-delay:calc(var(--i)*100ms)}.hero h1 span:last-child{background:var(--gold);color:var(--ink)}
+.about .intro{margin-bottom:24px}.about-grid{display:grid;grid-template-columns:.96fr 1.04fr;gap:clamp(16px,3vw,40px);align-items:stretch}.team{min-height:340px;border-radius:22px;position:relative;overflow:hidden;background:var(--blue);display:flex;align-items:end;padding:20px}.team img,.team:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.team:after{content:'';background:linear-gradient(0deg,#070e20d9,transparent 68%)}.proofs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.proof{border:1px solid var(--line);background:#14264cbf;padding:clamp(10px,1.5vw,20px);border-radius:15px;display:flex;flex-direction:column;justify-content:center;gap:7px;animation:lift .5s both;animation-delay:calc(var(--i,0)*65ms)}.proof strong{font-size:clamp(1.55rem,3.3vw,3.65rem);font-weight:900;line-height:1;white-space:nowrap;letter-spacing:-.055em}.proof small{font-size:.9rem;color:var(--muted)}.proof.highlight{background:var(--gold);color:var(--ink);border-color:var(--gold)}.proof.highlight small{color:var(--ink)}.proof.rating{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}.stars{color:var(--gold);letter-spacing:.1em;white-space:nowrap}.proof.rating small{display:block;margin-top:4px}
+.grid{display:grid;gap:13px}.studies{grid-template-columns:repeat(4,minmax(0,1fr))}.study{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:285px;padding:clamp(15px,2vw,29px);border:1px solid var(--line);border-radius:19px;background:linear-gradient(155deg,#173571,#0c1731 75%);color:white;animation:lift .55s both;animation-delay:calc(var(--i)*65ms);transition:translate .23s,border-color .23s}.study:before{content:'';position:absolute;z-index:-1;right:-40px;top:-32px;width:145px;aspect-ratio:1;border-radius:50%;border:1px solid #ffffff28;box-shadow:0 0 0 19px #ffffff08;transition:scale .35s}.study:hover,.study:focus-visible{translate:0 -6px;border-color:var(--gold)}.study:hover:before{scale:1.35}.study b{font-size:clamp(3rem,5.5vw,6rem);letter-spacing:-.085em;line-height:1;margin:8px 0 11px;font-weight:900;color:var(--gold)}.study b small{font-size:.48em;letter-spacing:0}.study p{line-height:1.4;margin-bottom:16px}.study .source{display:block;width:100%;margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+.factor-list{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:24px;counter-reset:factors}.factor-list details{counter-increment:factors;animation:lift .48s both;animation-delay:calc(var(--i)*55ms)}details{background:#10234a;border:1px solid var(--line);border-radius:16px;padding:17px}details summary{cursor:pointer;list-style:none;font-weight:900;line-height:1.3;display:flex;align-items:center;gap:11px}details summary::-webkit-details-marker{display:none}details summary:before{content:counter(factors,decimal-leading-zero);border-radius:50%;border:1px solid #f9b00088;color:var(--gold);min-width:34px;height:34px;display:grid;place-content:center;font-size:.8rem}details summary:after{content:'+';margin-left:auto;color:var(--gold)}details[open]{border-color:var(--gold)}details[open] summary:after{content:'−'}details p{margin-top:14px;color:var(--muted);line-height:1.45}.analysis-note{color:var(--muted);margin-bottom:16px}
+.score{width:min(100%,850px);margin:0 auto 22px;text-align:center;background:#0d1c3b;border:1px solid var(--line);border-radius:24px;padding:clamp(16px,3vw,32px);--status:var(--gold);--progress:0%}.dial{width:clamp(135px,19vw,215px);aspect-ratio:1;margin:0 auto 12px;border-radius:50%;padding:9px;background:conic-gradient(var(--status) var(--progress),#263957 0);display:grid}.dial-inner{display:grid;place-items:center;background:#0d1c3b;border-radius:50%}.score-value{font-size:clamp(2.8rem,6vw,5.1rem);line-height:1;font-weight:900;letter-spacing:-.07em;color:var(--status);font-variant-numeric:tabular-nums}.reading{color:var(--white);min-height:1.5em;margin-bottom:18px}.track{position:relative;height:12px;margin:0 11px;border-radius:99px;background:linear-gradient(to right,#ee6875 0 50%,var(--gold) 50% 85%,#4fda9c 85% 100%)}.track input{position:absolute;appearance:none;inset:-18px -11px;width:calc(100% + 22px);height:48px;padding:0;margin:0;background:transparent;cursor:ew-resize}.track input::-webkit-slider-thumb{appearance:none;width:24px;height:24px;border:4px solid var(--status);background:white;border-radius:50%}.track input::-moz-range-thumb{width:17px;height:17px;border:4px solid var(--status);background:white;border-radius:50%}.scale{height:24px;position:relative;margin:10px 11px 0;color:var(--muted);font-size:.84rem}.scale span{position:absolute;left:var(--x);transform:translateX(-50%);white-space:nowrap}.scale span:last-child{transform:translateX(-85%)}
+@keyframes appear{from{opacity:0}}@keyframes lift{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:950px){.studies,.factor-list{grid-template-columns:1fr 1fr}.study{min-height:240px}.team{min-height:270px}}
+@media(max-width:620px){.foot .caption{display:none}.foot,.bar{padding:10px 13px}.foot .quiet,.tools .quiet{padding:8px 11px}.step{width:30px;height:30px}.about-grid,.factor-list{grid-template-columns:1fr}.study{min-height:0}.hero{min-height:470px}.proof.rating{flex-wrap:wrap}}
+@media(max-width:400px){.studies{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.factor-list{align-items:start}
+
+.factor-insight{margin-top:14px;padding-top:16px;border-top:1px solid var(--line)}
+.factor-insight h2{font-size:clamp(1.25rem,2.1vw,2rem);margin:5px 0}
+.study-insight h2{color:var(--gold);font-size:clamp(2.1rem,4.4vw,3.4rem);letter-spacing:-.035em}
+.factor-insight p{margin-top:8px;max-width:78ch}
+.factor-source{display:block;color:var(--muted);font-size:.82rem;line-height:1.4;margin-top:10px}
+.proof{animation:none}
+.proof.highlight{animation:proof-pulse 1s ease-in-out infinite}
+.proof.highlight .stars{color:var(--ink)}
+@keyframes proof-pulse{
+  0%,100%{transform:scale(1);box-shadow:0 0 0 transparent}
+  50%{transform:scale(1.012);box-shadow:0 0 16px #f9b00050}
+}
+.team{display:block;padding:0}.team:after{pointer-events:none}.team:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.team-play{position:absolute;z-index:1;inset:50% auto auto 50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#0d1427cc;border:1px solid var(--line);color:white;font-size:23px;transition:background .2s,color .2s}
+.team:hover .team-play,.team:focus-visible .team-play{background:var(--gold);color:var(--ink)}
+.reference-slider{display:grid;gap:12px;width:100%;min-width:0;overflow:hidden;margin-top:18px;border-radius:15px;mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent)}
+.reference-track,.reference-set{display:flex;width:max-content}
+.reference-set{gap:12px;padding-right:12px}
+.reference-track{animation:reference-loop 15s linear infinite}
+.reference-track[data-direction="right"]{animation-direction:reverse}
+.reference-slider:hover .reference-track{animation-play-state:paused}
+.reference-card{width:max(108px,18vw);height:clamp(70px,9vw,104px);background:white;border-radius:15px;display:grid;place-items:center;padding:6px 12px;isolation:isolate}
+.reference-card img{width:100%;height:100%;min-width:0;min-height:0;object-fit:contain}
+@keyframes reference-loop{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){
+  .reference-slider{overflow-x:auto;mask-image:none}
+  .reference-set[aria-hidden]{display:none}
+}
+
+.pitch{padding-block:clamp(20px,3vh,36px)}
+.pitch .intro{margin-bottom:20px}
+.pitch h1{font-size:clamp(2rem,4vw,4.7rem)}
+.pitch-scroll{overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.pitch-table{width:100%;min-width:590px;border-collapse:collapse;font-size:clamp(.82rem,1.18vw,1.08rem)}
+.pitch-table :is(th,td){padding:8px clamp(8px,1.2vw,17px);border-bottom:1px solid var(--line)}
+.pitch-table thead{background:#183567}
+.pitch-table th:first-child{text-align:left}
+.pitch-table :is(th,td):not(:first-child){width:12%;text-align:center}
+.pitch-table tbody tr:nth-child(even){background:#ffffff06}
+.pitch-table tfoot td{border-bottom:0}
+.pitch-table .primary{font-size:.88em;padding:7px 10px;white-space:nowrap}
+.pitch-yes{color:#74e3bd;font-weight:900}
+.pitch-no{color:#ff9ba6;font-weight:900}
+.pitch-guarantee{color:var(--muted);margin-top:14px}
+.pitch-guarantee strong{color:var(--gold)}
+.pitch-dialog{box-sizing:border-box;width:880px;max-width:calc(100% - 24px);min-height:min(440px,calc(100svh - 24px));max-height:calc(100svh - 24px);overflow:auto;color:var(--white);background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,5vw,56px);font-size:clamp(1.05rem,3vw,1.65rem)}
+.pitch-dialog::backdrop{background:#030814ba}
+.pitch-dialog h2{font-size:clamp(1.85rem,5vw,3.2rem)}
+.pitch-dialog p{margin:10px 0;color:var(--muted)}
+.pitch-dialog dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(12px,2.2vw,24px);margin:clamp(24px,4vw,36px) 0}
+.pitch-dialog dd{margin:0;color:var(--gold);font-weight:900;white-space:nowrap}
+</style>
+<body>
+<div class="shell">
+<header class="bar">
+<a href="#start" aria-label="Matousek & Matousek · Start">
+<img class="brand" alt="Matousek Matousek" src="https://compressed-images.genially.com/img/67eaa3fdc983f7001541fe2a/4c9b3d42-800f-4261-9c30-1fb02531488c.png/format=webp"></a>
+<div class="tools"><button id="fullscreen" class="quiet" type="button">Vollbild</button></div>
+</header>
+<main id="stage"></main>
+<footer class="foot"><span id="caption" class="caption"></span><nav id="steps" aria-label="Folien"></nav><button class="quiet" id="back">Zurück</button></footer>
+</div>
+<script>
+const topics = {
+  mitarbeiter: {
+    label:'Mitarbeiter', number:88, source:'KSV1870',
+    study:'der befragten Unternehmen finden es weiterhin schwer, geeignetes Personal zu finden.',
+    goal:'Die richtigen Mitarbeiter gewinnen.',
+    question:'Wie gut gelingt es euch heute, die richtigen Mitarbeiter zu gewinnen?',
+    factors:[
+      ["Arbeitgeberattraktivität", "Warum gute Leute bleiben", "Konkrete Beispiele zu Arbeitszeiten, Entwicklung und Team zeigen Bewerbern, was sie bei euch erwartet."],
+      ["Zielgruppenverständnis", "Was vor einem Wechsel zählt", "Wechselgründe hängen von der Stelle ab. Bei Montagejobs können Heimfahrten zählen, im Schichtbetrieb planbare Arbeitszeiten."],
+      ["Reichweite & Sichtbarkeit", "25 Wochen", "So lange dauert es laut Befragung im Schnitt, eine offene Stelle zu besetzen. Wer früh sichtbar ist, kann auch Menschen erreichen, die gerade nicht aktiv suchen.", "ibw-Forschungsbericht Nr. 224, S. 71–72 · Unternehmensbefragung (n = 2.714), Wert für Betriebe mit Rekrutierungserfahrung"],
+      ["Überzeugende Stellenkommunikation", "Den Arbeitsalltag zeigen", "Zeigt in der Anzeige, mit wem Bewerber arbeiten und welche Projekte sie erwarten."],
+      ["Einfacher Bewerbungsprozess", "Der Test am Handy", "Wenige Pflichtfelder und Uploads machen den Einstieg in die Bewerbung am Handy leichter."],
+      ["Bewerbermanagement & Reaktionsgeschwindigkeit", "81 %", "der befragten Betriebe berichten, dass Fachkräftemangel die Arbeitsintensität im Team erhöht. Schnelle Rückmeldungen helfen, passende Bewerber im Prozess zu halten.", "WKO-Fachkräfteradar 2026 · 2.132 befragte Unternehmen"]
+    ]
+  },
+  neukunden: {
+    label:'Neukunden / Performance', number:32, source:'KMU Forschung Austria · 1. Halbjahr 2026',
+    study:'der österreichischen Gewerbe- und Handwerksbetriebe meldeten rückläufige Auftragseingänge beziehungsweise Umsätze gegenüber dem Vorjahr.',
+    goal:'Mit Werbebudget messbare Ergebnisse erzielen.',
+    question:'Wie gut gelingt es euch heute, über Werbung messbar Neukunden zu gewinnen?',
+    factors:[
+      ["Zielsetzung & Strategie", "83 %", "der befragten österreichischen B2B-Marketingverantwortlichen wollen ihr Budget für Leadgenerierung halten oder erhöhen.", "DMVÖ · Befragung österreichischer B2B-Marketingverantwortlicher (n = 187)"],
+      ["Zielgruppenansprache", "39 %", "der befragten B2B-Marketer und Agenturen weltweit finden, dass ihre Werbung die richtige Zielgruppe nur teilweise oder gar nicht erreicht.", "EMARKETER × Demandbase, 2025, S. 5 · internationale B2B-Befragung (n = 231)"],
+      ["Werbebotschaft & Creatives", "Das stärkste Verkaufsargument", "Zeigt in der Anzeige einen konkreten Kundennutzen und belegt ihn mit einem Beispiel."],
+      ["Reichweite & Budgeteinsatz", "Reichweite und Frequenz", "Reichweite zeigt, wie viele Menschen ihr erreicht. Frequenz zeigt, wie oft sie eure Anzeige im Schnitt sehen."],
+      ["Conversion-Strecke", "Das Versprechen nach dem Klick", "Nach dem Klick sollte das Angebot aus der Anzeige sofort zu finden sein, samt einem klaren nächsten Schritt."],
+      ["Tracking & laufende Optimierung", "Von der Anfrage zum Auftrag", "Verknüpft Kampagnendaten mit Rückmeldungen aus dem Vertrieb. So seht ihr, welche Anfragen zu Gesprächen und Aufträgen werden."]
+    ]
+  },
+  website: {
+    label:'Website', number:49, source:'Coreflow Research · 2026',
+    study:'der befragten KMU berichten, dass ihre Website keine oder kaum messbare Anfragen und Neukunden generiert.',
+    goal:'Aus digitaler Präsenz messbaren Geschäftserfolg machen.',
+    question:'Wie gut trägt eure Website heute zu messbaren Geschäftsergebnissen bei?',
+    factors:[
+      ["Auffindbarkeit (SEO & KI-Suche)", "52 %", "der befragten österreichischen B2B-Marketingverantwortlichen sehen KI-bedingte Veränderungen bei der Suche als wichtige Herausforderung für die nächsten ein bis zwei Jahre.", "DMVÖ, 2026 · österreichische B2B-Befragung (n = 187)"],
+      ["Benutzerfreundlichkeit & Navigation", "Wo Besucher nach Antworten suchen", "Menüpunkte in der Sprache eurer Kunden helfen ihnen, Leistungen und Kontakt schneller zu finden."],
+      ["Design & Markenwirkung", "88 %", "der untersuchten europäischen B2B-Einkäufer haben Anbieter schon vor dem ersten Vertriebskontakt in eine Rangfolge gebracht.", "6sense · Befragung in Deutschland, Frankreich, Belgien, den Niederlanden und Schweden · B2B-Kaufentscheidungen"],
+      ["Inhalt & Überzeugungskraft", "37 %", "der befragten erwerbsfähigen Personen in Österreich haben schon einmal trotz Interesse an einer Stelle auf eine Bewerbung verzichtet, weil ihnen Informationen über das Unternehmen fehlten.", "Marketagent für karriere.at, 2025 · veröffentlicht 2026"],
+      ["Conversion-Optimierung", "Ein nächster Schritt pro Seite", "Wer sich für eine Leistung interessiert, sollte direkt auf der Leistungsseite mit wenigen Angaben anfragen können."],
+      ["Technik & Performance", "Performance im Alltag", "Kompakte Bilder und weniger Zusatzskripte helfen, damit eure Seite am Handy schneller lädt."]
+    ]
+  },
+  social: {
+    label:'Social-Media-Kanalbetreuung', number:81, source:'Yext · 2024',
+    study:'der Befragten vertrauen einer Marke stärker, wenn sie einen aktiven Social-Media-Auftritt hat.',
+    goal:'Eine starke, vertrauenswürdige Marke aufbauen.',
+    question:'Wie gut baut ihr mit eurem Social-Media-Auftritt heute Vertrauen auf?',
+    factors:[
+      ["Positionierung & Markenidentität", "Wofür ihr erkennbar seid", "Ein einheitlicher Look und wiederkehrende Themen machen schnell klar, wofür ihr steht."],
+      ["Zielgruppenrelevanz", "Was eure Zielgruppe wissen will", "Beantwortet Fragen aus echten Kunden- und Bewerbergesprächen. So treffen eure Beiträge Themen, die eure Zielgruppe beschäftigen."],
+      ["Contentqualität", "Verständlich beim Scrollen", "Ein klarer Einstieg und gut lesbare Untertitel machen eure Videos auch ohne Ton verständlich."],
+      ["Storytelling & Authentizität", "69 %", "der befragten B2B-Einkäufer finden es schwieriger, Anbieter zu bewerten, wenn Informationen über deren Führungsteam auf Social Media fehlen.", "Kickstand × Pavilion, 2024, S. 6 · Frage zur Sichtbarkeit der Unternehmensführung"],
+      ["Kontinuität & Präsenz", "Ein Rhythmus, der im Alltag hält", "Wiederkehrende Formate und klare Zuständigkeiten erleichtern regelmäßige Beiträge."],
+      ["Community & Interaktion", "Was nach dem Beitrag passiert", "Antworten auf Nachrichten und Kommentare halten das Gespräch am Laufen. Häufige Fragen liefern Ideen für neue Beiträge."]
+    ]
+  }
+};
+
+const visibilityRows = [
+  ['Onboarding-Termin zur Definition deiner exakten Ziele', true,true,true],
+  ['Entwicklung deiner individuellen Werbestrategie für Klarheit und Struktur', true,true,true],
+  ['Erstellung aller zielgruppenspezifischen Werbematerialien (Creatives & Texte)', true,true,true],
+  ['Kampagne auf deinen Social-Media-Kanälen + Traffic auf deine Website', true,true,true],
+  ['Aktives Kampagnenmanagement & Optimierung für maximale Reichweite', true,true,true],
+  ['1:1 WhatsApp-Support für schnellstmögliche Reaktionszeiten', true,true,true],
+  ['3x3 Multi-Content-Strategie (3 Creatives & 3 Werbetexte je Kampagne)', false,true,true],
+  ['Kampagne auf den NEWS Social Media Kanälen + Traffic auf deinen PR (Netzwerk)', false,true,true],
+  ['Anzahl an neuen Kampagnen (Botschaften) pro Jahr', 4,4,6],
+  ['Anzahl an Feedbackgesprächen pro Jahr (digital oder bei uns vor Ort)', 3,3,5]
+];
+const pitches = {
+  neukunden: {
+    title:'Unser Angebot',
+    subtitle:'Sichtbarkeitskampagne – das digitale, messbare Inserat',
+    rows:visibilityRows,
+    prices:{
+      S:[['Einmalige Einrichtung','850,00 €'],['Pro Monat bei 12 Monaten','410,00 €'],['Pro Monat bei 24 Monaten','375,00 €']],
+      M:[['Einmalige Einrichtung','1.400,00 €'],['Pro Monat bei 12 Monaten','760,00 €'],['Pro Monat bei 24 Monaten','700,00 €']],
+      L:[['Einmalige Einrichtung','1.400,00 €'],['Pro Monat bei 12 Monaten','1.070,00 €'],['Pro Monat bei 24 Monaten','990,00 €'],['Pro Monat bei 36 Monaten','950,00 €']]
+    }
+  }
+};
+
+function renderPitch(pitch){
+  const packages = Object.keys(pitch.prices);
+  const rows = pitch.rows.map(([label,...values]) => '<tr><th scope="row">'+label+'</th>'+values.map(value => {
+    if (typeof value !== 'boolean') return '<td>'+value+'</td>';
+    return '<td><span class="'+(value?'pitch-yes':'pitch-no')+'" role="img" aria-label="'+(value?'Enthalten':'Nicht enthalten')+'">'+(value?'✓':'×')+'</span></td>';
+  }).join('')+'</tr>').join('');
+  stage.innerHTML = `<section class="slide pitch">
+    ${intro(pitch.title,pitch.subtitle)}
+    <div class="pitch-scroll" tabindex="0" role="region" aria-label="Paketvergleich">
+      <table class="pitch-table">
+        <thead><tr><th scope="col">Leistungen</th>${packages.map(pack=>`<th scope="col">${pack}</th>`).join('')}</tr></thead>
+        <tbody>${rows}</tbody>
+        <tfoot><tr><th scope="row">Paketpreise</th>${packages.map(pack=>`<td><button type="button" class="primary" data-package="${pack}" aria-label="Preise für Paket ${pack}">Preis ansehen</button></td>`).join('')}</tr></tfoot>
+      </table>
+    </div>
+    <p class="pitch-guarantee"><strong>Preisgarantie bei Paket L:</strong> Keine Erhöhung während der gesamten Vertragslaufzeit.</p>
+    <dialog class="pitch-dialog" aria-labelledby="pitch-package"><h2 id="pitch-package"></h2><p>Monatliche Betreuung inkl. Werbebudget</p><dl></dl><form method="dialog"><button class="quiet" autofocus>Schließen</button></form></dialog>
+  </section>`;
+  const dialog = stage.querySelector('dialog');
+  stage.querySelector('.pitch-table').addEventListener('click', event => {
+    const button = event.target.closest('[data-package]');
+    if (!button) return;
+    const pack = button.dataset.package;
+    dialog.querySelector('h2').textContent = 'Paket '+pack;
+    dialog.querySelector('dl').innerHTML = pitch.prices[pack].map(([label,price])=>`<dt>${label}</dt><dd>${price}</dd>`).join('');
+    dialog.showModal();
+  });
+}
+
+const slideLabels=['Start','Über uns','Studien','Erfolgsfaktoren','Selbsteinschätzung','Angebot'];
+const commonRoutes=['start','agentur','studien'];
+const stage=document.querySelector('#stage');
+const steps=document.querySelector('#steps');
+const caption=document.querySelector('#caption');
+const back=document.querySelector('#back');
+const fullscreen=document.querySelector('#fullscreen');
+const scores = new Map();
+let proofRotation;
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+const showreel='https://cdn.prod.website-files.com/6787b089bfa84d3ad33daa45%2F6835a86da0fd62d2a589e9f8_showreel_final_lowq%20%281%29-transcode.mp4';
+const teamPhoto='https://compressed-images.genially.com/img/67eaa3fdc983f7001541fe2a/24d4df2d-9dc4-4cbc-9408-f7df72df0188.png/format=webp';
+const photo='https://compressed-images.genially.com/img/67eaa3fdc983f7001541fe2a/2c50b5e4-9365-4bb9-bea5-27f9f2a9f614.png/format=webp';
+
+const agencyAsset = 'https://cdn.prod.website-files.com/6787b089bfa84d3ad33daa45/';
+const references = [
+  ['hali', '680f4bf546297dcbf5af9c04_Logo_hali.jpg'],
+  ['Rosenbauer', '680f4bfcb16117ed595704c1_Logo_Rosenbauer.jpg'],
+  ['Fit Fabrik', '68ac4f9a7055b2ef13a130c1_Logo_FitFabrik_Neu.jpg'],
+  ['Stöcker Eferding', '680f4bfe260815c31fb9e73c_Logo_Stoecker.jpg'],
+  ['Technogym', '680f4bfd6bab02e28c54afe0_Logo_Technogym.jpg'],
+  ['Esterhazy', '680f4bf68c159b3abfc13ccc_Logo_Esterhazy.jpg'],
+  ['Austroflamm', '680f4bf587923f92446e1eff_Logo_Austroflamm.jpg'],
+  ['Autohaus Toferer', '680f4bfde50d344c20875f11_Logo_Toferer.jpg'],
+  ['PORR', '680f4bf91a271db9e061d195_Logo_PORR.jpg'],
+  ['Injoy', '680f4bf7f0c7ff3677300da7_Logo_Injoy.jpg']
+];
+
+function intro(title,description=''){
+  return '<div class="intro"><h1 tabindex="-1">'+title+'</h1>'+(description?'<p>'+description+'</p>':'')+'</div>';
+}
+function render(){
+  clearInterval(proofRotation);
+  const [page, requestedTopic] = location.hash.slice(1).split('/');
+  const topic = Object.hasOwn(topics,requestedTopic) ? requestedTopic : '';
+  const data=topics[topic];
+  const hasPitch=Object.hasOwn(pitches,topic);
+  const routes=[...commonRoutes,topic?'faktoren/'+topic:'',topic?'bewertung/'+topic:'',hasPitch?'angebot/'+topic:''];
+  const currentRoute=['faktoren','bewertung','angebot'].includes(page) ? page+'/'+topic : page;
+  const index=Math.max(0,routes.indexOf(currentRoute || 'start'));
+  caption.textContent='Folie '+(index+1)+' / '+routes.length+' · '+slideLabels[index];
+  steps.innerHTML=slideLabels.map((label,i)=>'<button class="step" data-route="'+routes[i]+'" aria-label="'+label+'" title="'+label+'" '+(index===i?'aria-current="step"':'')+' '+(!routes[i]?'disabled':'')+'>'+(i+1)+'</button>').join('');
+  back.disabled=index===0;
+  back.dataset.route=index?routes[index-1]:'start';
+
+  if(index===0){
+    stage.innerHTML=`<section class="slide hero">
+      <div class="hero-media"><img alt="" src="${photo}"><video muted playsinline loop preload="none" aria-hidden="true"></video></div>
+      <div class="hero-copy">
+      <h1 tabindex="-1"><span style="--i:0">Zwei Generationen.</span><span style="--i:1">Eine Mission.</span><span style="--i:2">Dein Erfolg.</span></h1>
+      <a class="primary" href="#agentur">Präsentation starten</a></div>
+    </section>`;
+    const video=stage.querySelector('video');
+    if (!motionPreference.matches) {
+      video.src = showreel;
+      video.play().then(() => video.classList.add('playing')).catch(() => {});
+    }
+  }else if(index===1){
+    const logoCards = group => group.map(([name, file]) =>
+      `<div class="reference-card"><img src="${agencyAsset + file}" alt="${name}"></div>`
+    ).join('');
+    stage.innerHTML=`<section class="slide about">
+      ${intro('Fokus auf Wirkung.')}
+      <div class="about-grid">
+        <a class="team" href="https://www.youtube.com/watch?v=iEi0djV90mk&amp;t=5s" target="_blank" rel="noopener" aria-label="Teamvideo auf YouTube ansehen">
+          <img alt="Das Team von Matousek &amp; Matousek" src="${teamPhoto}">
+          <span class="team-play" aria-hidden="true">▶</span>
+        </a>
+        <div class="proofs">
+          <div class="proof highlight" style="--i:0"><strong>2.200+</strong><small>Zufriedene Kunden</small></div>
+          <div class="proof" style="--i:1"><strong>1990</strong><small>Seitdem am Markt</small></div>
+          <div class="proof" style="--i:2"><strong>Top 7</strong><small>Agentur in Österreich</small></div>
+          <div class="proof" style="--i:3"><strong>2016</strong><small>Seitdem Social-Media-Experte</small></div>
+          <div class="proof rating" style="--i:4"><div><strong>5,0</strong><small>100+ Google-Rezensionen</small></div><span class="stars" aria-label="5 von 5 Sternen">★★★★★</span></div>
+        </div>
+      </div>
+      <div class="reference-slider" role="region" aria-label="Kundenreferenzen">
+        ${['left', 'right'].map((direction, index) => {
+          const cards = logoCards(index === 0 ? references.slice(0, 5) : references.slice(5));
+          return `<div class="reference-track" data-direction="${direction}">
+            <div class="reference-set">${cards}</div>
+            <div class="reference-set" aria-hidden="true">${cards}</div>
+          </div>`;
+        }).join('')}
+      </div>
+    </section>`;
+    const proofCards = [...stage.querySelectorAll('.proof')];
+    let activeProof = 0;
+    proofRotation = setInterval(() => {
+      proofCards[activeProof].classList.remove('highlight');
+      activeProof = (activeProof + 1) % proofCards.length;
+      proofCards[activeProof].classList.add('highlight');
+    }, 3000);
+  }else if(index===2){
+    const cards=Object.entries(topics).map(([key,item],i)=>'<button class="study" data-route="faktoren/'+key+'" style="--i:'+i+'"><b>'+item.number+'<small> %</small></b><p>'+item.study+'</p><span class="source">'+item.source+'</span></button>').join('');
+    stage.innerHTML='<section class="slide">'+intro('Sichtbar werden. Relevant bleiben.','Was Kunden und Bewerber heutzutage von dir erwarten')+'<div class="grid studies">'+cards+'</div></section>';
+  }else if(index===3){
+    const factors = data.factors.map(([title, headline, context, source], i) => {
+      return `<details name="success-factors" style="--i:${i}">
+        <summary>${title}</summary>
+        <div class="factor-insight ${source ? 'study-insight' : ''}">
+          ${source ? '<span class="tag">Studie</span>' : ''}
+          <h2>${headline}</h2>
+          <p>${context}</p>
+          ${source ? `<small class="factor-source">${source}</small>` : ''}
+        </div>
+      </details>`;
+    }).join('');
+    stage.innerHTML='<section class="slide branch">'+intro('Sechs Erfolgsfaktoren',data.goal)+'<div class="grid factor-list">'+factors+'</div><p class="analysis-note">Jetzt folgt die Live-Analyse. Danach geht es hier mit der Selbsteinschätzung weiter.</p><div class="actions"><a class="primary" href="#bewertung/'+topic+'">Zur Selbsteinschätzung</a><a class="quiet" href="#studien">Zur Themenwahl</a></div></section>';
+  }else if(index===5){
+    renderPitch(pitches[topic]);
+  }else{
+    stage.innerHTML='<section class="slide branch">'+intro('Wo steht ihr heute?',data.question)+'<div class="score"><div class="dial"><div class="dial-inner"><div id="score-value" class="score-value"></div></div></div><p class="reading" id="reading"></p><div class="track"><input id="score-input" type="range" min="0" max="100" step="1" aria-label="Selbsteinschätzung in Prozent" value="'+(scores.get(topic)??50)+'"></div><div class="scale" aria-hidden="true"><span style="--x:0%">0</span><span style="--x:50%">50</span><span style="--x:85%">85</span><span style="--x:100%">100 %</span></div></div><div class="actions">'+(hasPitch?'<a class="primary" href="#angebot/'+topic+'">Zum Angebot</a>':'')+'<a class="quiet" href="#faktoren/'+topic+'">Zu den Erfolgsfaktoren</a><a class="quiet" href="#studien">Zur Themenwahl</a></div></section>';
+    const slider=document.querySelector('#score-input');
+    const update=()=>{
+      const value=scores.get(topic);
+      const [color,description]=value===undefined?['#f9b000','Regler gemeinsam einstellen']:value<=50?['#ee6875','Handlungsbedarf']:value<=85?['#f9b000','Ausbaufähig']:['#4fda9c','Gut aufgestellt'];
+      const output=document.querySelector('#score-value');
+      output.textContent=value===undefined?'–':value+' %';
+      const score=document.querySelector('.score');
+      score.style.setProperty('--status',color);
+      score.style.setProperty('--progress',(value??0)+'%');
+      document.querySelector('#reading').textContent=description;
+      slider.setAttribute('aria-valuetext',value===undefined?'Noch keine Einschätzung':value+' Prozent, '+description);
+    };
+    const capture=()=>{scores.set(topic,Number(slider.value));update()};
+    slider.addEventListener('input',capture);
+    slider.addEventListener('click',capture);
+    update();
+  }
+  return {index,routes};
+}
+
+let position=render();
+addEventListener('hashchange',()=>{
+  position=render();
+  window.scrollTo(0,0);
+  stage.querySelector('h1').focus({preventScroll:true});
+});
+document.addEventListener('click',event=>{
+  const button=event.target.closest('button[data-route]');
+  if(button && !button.disabled)location.hash=button.dataset.route;
+});
+document.addEventListener('keydown',event=>{
+  if(event.altKey||event.ctrlKey||event.metaKey||event.target.closest('input, button, a, summary, dialog, .pitch-scroll'))return;
+  const offset={ArrowLeft:-1,ArrowRight:1}[event.key];
+  const next=offset && position.routes[position.index+offset];
+  if(next){event.preventDefault();location.hash=next}
+});
+fullscreen.hidden=!document.fullscreenEnabled;
+fullscreen.addEventListener('click',async()=>{
+  try{
+    if(document.fullscreenElement)await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  }catch{fullscreen.textContent='Vollbild nicht verfügbar'}
+});
+document.addEventListener('fullscreenchange',()=>{fullscreen.textContent=document.fullscreenElement?'Vollbild beenden':'Vollbild'});
+</script>
+</body>
+</html>
