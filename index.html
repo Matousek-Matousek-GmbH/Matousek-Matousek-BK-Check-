@@ -22,12 +22,12 @@ h1,h2,p{margin:0}h1{font-size:clamp(2.6rem,6.1vw,6.4rem);font-weight:900;line-he
 @media(max-width:400px){.studies{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-.factor-list{align-items:start}
+.factor-list{align-items:stretch}
 
-.factor-insight{margin-top:14px;padding-top:16px;border-top:1px solid var(--line)}
+.factor-insight{margin-top:16px;padding-top:16px;border-top:1px solid var(--line);display:grid;gap:8px}
 .factor-insight h2{font-size:clamp(1.25rem,2.1vw,2rem);margin:5px 0}
 .study-insight h2{color:var(--gold);font-size:clamp(2.1rem,4.4vw,3.4rem);letter-spacing:-.035em}
-.factor-insight p{margin-top:8px;max-width:78ch}
+.factor-insight p{margin-top:0;max-width:78ch}
 .factor-source{display:block;color:var(--muted);font-size:.82rem;line-height:1.4;margin-top:10px}
 .proof{animation:none}
 .proof.highlight{animation:proof-pulse 1s ease-in-out infinite}
@@ -53,35 +53,101 @@ h1,h2,p{margin:0}h1{font-size:clamp(2.6rem,6.1vw,6.4rem);font-weight:900;line-he
   .reference-set[aria-hidden]{display:none}
 }
 
-.pitch{padding-block:clamp(20px,3vh,36px)}
-.pitch .intro{margin-bottom:20px}
-.pitch h1{font-size:clamp(2rem,4vw,4.7rem)}
+.slide{padding:clamp(18px,4svh,48px) clamp(16px,4vw,76px)}
+.hero{min-height:0}
+.hero h1{font-size:clamp(1.7rem,min(6.5vw,12svh),7rem)}
+.about .intro{margin-bottom:clamp(14px,2.6svh,24px)}
+.team{min-height:clamp(210px,36svh,440px)}
+.reference-card{height:clamp(64px,11svh,104px)}
+.study{min-height:clamp(215px,35svh,390px)}
+.study p,.factor-insight p,.analysis-note{font-size:clamp(1rem,1.35vw,1.2rem)}
+.factor-list details[open]{background:linear-gradient(155deg,#173b78,#10234a);box-shadow:0 12px 30px #00000022}
+.factor-list details[open] .factor-insight{animation:factor-reveal .24s ease both}
+.factor-list details[open] summary{color:var(--gold)}
+@keyframes factor-reveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.factor-card{position:relative;display:flex;align-items:center;gap:14px;min-height:118px;padding:20px;text-align:left;color:var(--white);background:#10234a;border:1px solid var(--line);border-radius:18px;font-weight:900;line-height:1.2;transition:transform .2s,border-color .2s,background .2s}
+.factor-card:hover,.factor-card:focus-visible{transform:translateY(-3px);border-color:var(--gold);background:#173571}
+.factor-card::before{display:none}
+.factor-card::after{content:'+';margin-left:auto;color:var(--gold);font-size:1.55rem;font-weight:400}
+.factor-card{min-height:148px;padding:clamp(22px,2.4vw,34px);gap:18px;font-size:clamp(1.05rem,1.5vw,1.35rem);background:linear-gradient(145deg,#173571,#10234a 75%)}
+.factor-card::before{display:none}
+.factor-card:nth-child(2)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f9b000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='3'/%3E%3Ccircle cx='17' cy='10' r='2.5'/%3E%3Cpath d='M3 20c.5-3.3 2.5-5 6-5s5.5 1.7 6 5M15 15c2.8 0 4.5 1.5 5 4'/%3E%3C/svg%3E")}
+.factor-card:nth-child(3)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f9b000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 10 8-4 8 4-8 4-8-4Z'/%3E%3Cpath d='M8 12v5c2.5 2 5.5 2 8 0v-5M20 10v6'/%3E%3C/svg%3E")}
+.factor-card:nth-child(4)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f9b000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 11 10-5v12L4 14v-3ZM14 9l5-3v12l-5-3M4 14l-2 5h4l2-4'/%3E%3C/svg%3E")}
+.factor-card:nth-child(5)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f9b000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h14v16H5zM8 8h8M8 12h5'/%3E%3C/svg%3E")}
+.factor-card:nth-child(6)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f9b000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m13 2-9 12h7l-1 8 9-12h-7l1-8Z'/%3E%3C/svg%3E")}
+.factor-number{display:none}
+.factor-card .factor-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;background:transparent;color:var(--gold);box-shadow:none;border:0;border-radius:0}
+.factor-card .factor-icon svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.factor-card::before{display:none}
+.factor-list{gap:18px}
+.factor-dialog{box-sizing:border-box;width:min(680px,calc(100% - 28px));max-height:calc(100svh - 28px);overflow:auto;color:var(--white);background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(24px,4vmin,40px);box-shadow:none;text-align:left}
+.factor-dialog::backdrop{background:#030814c9;backdrop-filter:blur(5px)}
+.factor-dialog .tag{display:block;margin-bottom:12px}
+.factor-dialog h2{color:var(--white);font-size:clamp(1.75rem,4vw,2.9rem);line-height:1.08;max-width:22ch}
+.factor-dialog p{margin-top:18px;color:var(--muted);font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.5}
+.factor-dialog .factor-source{margin-top:22px}
+.factor-dialog form{display:flex;justify-content:flex-end;margin-top:34px}
+.factor-list summary{font-size:clamp(1rem,1.4vw,1.2rem)}
+.score{width:min(100%,1080px)}
+.dial{width:clamp(120px,min(22vw,30svh),260px)}
+.reading{font-size:clamp(1rem,1.7vw,1.3rem)}
+.pitch{padding:clamp(16px,2.7svh,32px) clamp(12px,2.7vw,52px)}
+.pitch .intro{margin-bottom:clamp(13px,2.5svh,26px)}
+.pitch h1{font-size:clamp(2rem,4.55vw,5.25rem)}
 .pitch-scroll{overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
-.pitch-table{width:100%;min-width:590px;border-collapse:collapse;font-size:clamp(.82rem,1.18vw,1.08rem)}
-.pitch-table :is(th,td){padding:8px clamp(8px,1.2vw,17px);border-bottom:1px solid var(--line)}
+.pitch-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:clamp(1rem,1.55vw,1.35rem);line-height:1.28}
+.pitch-table :is(th,td){padding:clamp(7px,1.03svh,13px) clamp(8px,1.4vw,20px);border-bottom:1px solid var(--line)}
 .pitch-table thead{background:#183567}
+.pitch-table thead th{padding-block:11px;border-bottom:1px solid var(--gold);font-size:1.12em;font-weight:900}
 .pitch-table th:first-child{text-align:left}
-.pitch-table :is(th,td):not(:first-child){width:12%;text-align:center}
+.pitch-table thead small{display:block;line-height:1.1;white-space:nowrap;color:var(--white)}
+.pitch-table :is(th,td):not(:first-child){width:clamp(48px,10vw,170px);text-align:center}
+.pitch-table tbody td{font-weight:700;font-variant-numeric:tabular-nums}
+.pitch-table tfoot{background:#ffffff06}
 .pitch-table tbody tr:nth-child(even){background:#ffffff06}
 .pitch-table tfoot td{border-bottom:0}
-.pitch-table .primary{font-size:.88em;padding:7px 10px;white-space:nowrap}
-.pitch-yes{color:#74e3bd;font-weight:900}
-.pitch-no{color:#ff9ba6;font-weight:900}
+.pitch-table .package-trigger{display:inline-grid;place-items:center;width:44px;height:44px;padding:0}
+.pitch-services .pitch-table th:last-child,.pitch-services .pitch-table td:last-child{width:120px;text-align:center}
+.pitch-services .pitch-table th:first-child{width:auto;text-align:left}
+.pitch-options{display:grid;gap:10px;margin-top:18px}
+.pitch-options h2{margin-bottom:2px;color:var(--gold);font-size:clamp(1.3rem,2.4vw,2rem)}
+.pitch-option{display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:#10234a}
+.pitch-option strong{font-size:clamp(.95rem,1.5vw,1.2rem)}
+.package-trigger svg{width:24px;height:24px}
+.pitch-yes{color:#74e3bd;font-weight:900;font-size:1.2em}
+.pitch-no{color:#ff9ba6;font-weight:900;font-size:1.2em}
 .pitch-guarantee{color:var(--muted);margin-top:14px}
 .pitch-guarantee strong{color:var(--gold)}
-.pitch-dialog{box-sizing:border-box;width:880px;max-width:calc(100% - 24px);min-height:min(440px,calc(100svh - 24px));max-height:calc(100svh - 24px);overflow:auto;color:var(--white);background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,5vw,56px);font-size:clamp(1.05rem,3vw,1.65rem)}
+.pitch-dialog{box-sizing:border-box;width:880px;max-width:calc(100% - 24px);max-height:calc(100svh - 24px);overflow:auto;color:var(--white);background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,4vmin,44px);text-align:center}
 .pitch-dialog::backdrop{background:#030814ba}
 .pitch-dialog h2{font-size:clamp(1.85rem,5vw,3.2rem)}
-.pitch-dialog p{margin:10px 0;color:var(--muted)}
-.pitch-dialog dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(12px,2.2vw,24px);margin:clamp(24px,4vw,36px) 0}
-.pitch-dialog dd{margin:0;color:var(--gold);font-weight:900;white-space:nowrap}
+.pitch-budget{margin-top:8px;color:var(--muted);font-size:clamp(1rem,2.5vw,1.3rem)}
+.pitch-price{display:grid;gap:10px;margin:clamp(18px,4vh,36px) 0;padding:clamp(20px,6vh,60px) 12px;border:1px solid var(--line);border-radius:20px;background:var(--blue)}
+.pitch-price strong{color:var(--gold);font-size:clamp(2.5rem,9vw,6rem);font-weight:900;line-height:1;letter-spacing:-.05em;white-space:nowrap}
+.pitch-price span{font-size:clamp(1rem,2.8vw,1.55rem);font-weight:700}
+.pitch-details{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;width:min(100%,520px);margin:0 auto 20px;text-align:left;color:var(--muted);font-size:clamp(.9rem,2vw,1.05rem)}
+.pitch-details :is(dt,dd):first-of-type{margin-bottom:8px}
+.pitch-details dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.quiet[hidden]{display:none}
+.shell.presentation-view{position:fixed;inset:0;z-index:10;overflow:auto;background:var(--ink)}
+.shell.presentation-view .bar,:fullscreen .shell .bar{position:sticky;top:0}
+@media(max-width:620px){
+  .study{min-height:0}
+  .pitch-table :is(th,td):not(:first-child){padding-inline:2px}
+  .pitch-table th:first-child{overflow-wrap:anywhere}
+  .pitch-table .package-trigger{width:40px;height:40px}
+  .foot{gap:6px;flex-wrap:wrap}
+  .foot nav{gap:5px}
+  .proof strong{white-space:normal}
+}
 </style>
 <body>
 <div class="shell">
 <header class="bar">
 <a href="#start" aria-label="Matousek & Matousek · Start">
 <img class="brand" alt="Matousek Matousek" src="https://compressed-images.genially.com/img/67eaa3fdc983f7001541fe2a/4c9b3d42-800f-4261-9c30-1fb02531488c.png/format=webp"></a>
-<div class="tools"><button id="fullscreen" class="quiet" type="button">Vollbild</button></div>
+<div class="tools"><button id="fullscreen" class="quiet" type="button" aria-pressed="false">Vollbild</button></div>
 </header>
 <main id="stage"></main>
 <footer class="foot"><span id="caption" class="caption"></span><nav id="steps" aria-label="Folien"></nav><button class="quiet" id="back">Zurück</button></footer>
@@ -90,8 +156,9 @@ h1,h2,p{margin:0}h1{font-size:clamp(2.6rem,6.1vw,6.4rem);font-weight:900;line-he
 const topics = {
   mitarbeiter: {
     label:'Mitarbeiter', number:88, source:'KSV1870',
-    study:'der befragten Unternehmen finden es weiterhin schwer, geeignetes Personal zu finden.',
+    study:'der befragten Unternehmen fällt es weiterhin schwer, geeignetes Personal für offene Stellen zu finden.',
     goal:'Die richtigen Mitarbeiter gewinnen.',
+    blindSpot:'Wer Talente nicht erreicht, verliert sie an den Wettbewerb.',
     question:'Wie gut gelingt es euch heute, die richtigen Mitarbeiter zu gewinnen?',
     factors:[
       ["Arbeitgeberattraktivität", "Warum gute Leute bleiben", "Konkrete Beispiele zu Arbeitszeiten, Entwicklung und Team zeigen Bewerbern, was sie bei euch erwartet."],
@@ -104,22 +171,24 @@ const topics = {
   },
   neukunden: {
     label:'Neukunden / Performance', number:32, source:'KMU Forschung Austria · 1. Halbjahr 2026',
-    study:'der österreichischen Gewerbe- und Handwerksbetriebe meldeten rückläufige Auftragseingänge beziehungsweise Umsätze gegenüber dem Vorjahr.',
+    study:'der österreichischen Gewerbe- und Handwerksbetriebe meldeten gegenüber dem Vorjahr rückläufige Auftragseingänge oder Umsätze.',
     goal:'Mit Werbebudget messbare Ergebnisse erzielen.',
+    blindSpot:'Unklare Kampagnen verbrennen Budget, ohne verlässliche Anfragen zu liefern.',
     question:'Wie gut gelingt es euch heute, über Werbung messbar Neukunden zu gewinnen?',
     factors:[
       ["Zielsetzung & Strategie", "83 %", "der befragten österreichischen B2B-Marketingverantwortlichen wollen ihr Budget für Leadgenerierung halten oder erhöhen.", "DMVÖ · Befragung österreichischer B2B-Marketingverantwortlicher (n = 187)"],
       ["Zielgruppenansprache", "39 %", "der befragten B2B-Marketer und Agenturen weltweit finden, dass ihre Werbung die richtige Zielgruppe nur teilweise oder gar nicht erreicht.", "EMARKETER × Demandbase, 2025, S. 5 · internationale B2B-Befragung (n = 231)"],
-      ["Werbebotschaft & Creatives", "Das stärkste Verkaufsargument", "Zeigt in der Anzeige einen konkreten Kundennutzen und belegt ihn mit einem Beispiel."],
+      ["Werbebotschaft & Creatives", "Was Kunden konkret davon haben", "Zeigt in der Anzeige einen konkreten Kundennutzen und belegt ihn mit einem Beispiel."],
       ["Reichweite & Budgeteinsatz", "Reichweite und Frequenz", "Reichweite zeigt, wie viele Menschen ihr erreicht. Frequenz zeigt, wie oft sie eure Anzeige im Schnitt sehen."],
-      ["Conversion-Strecke", "Das Versprechen nach dem Klick", "Nach dem Klick sollte das Angebot aus der Anzeige sofort zu finden sein, samt einem klaren nächsten Schritt."],
+      ["Conversion-Strecke", "Was Interessenten nach dem Klick finden", "Die Zielseite greift auf, was Interessenten in der Anzeige gesehen haben, und zeigt ihnen den nächsten Schritt."],
       ["Tracking & laufende Optimierung", "Von der Anfrage zum Auftrag", "Verknüpft Kampagnendaten mit Rückmeldungen aus dem Vertrieb. So seht ihr, welche Anfragen zu Gesprächen und Aufträgen werden."]
     ]
   },
   website: {
     label:'Website', number:49, source:'Coreflow Research · 2026',
-    study:'der befragten KMU berichten, dass ihre Website keine oder kaum messbare Anfragen und Neukunden generiert.',
+    study:'der befragten KMU generieren mit ihrer Website keine oder kaum messbare Anfragen und Neukunden.',
     goal:'Aus digitaler Präsenz messbaren Geschäftserfolg machen.',
+    blindSpot:'Eine Website ohne klare Führung macht Interessenten zu verlorenen Chancen.',
     question:'Wie gut trägt eure Website heute zu messbaren Geschäftsergebnissen bei?',
     factors:[
       ["Auffindbarkeit (SEO & KI-Suche)", "52 %", "der befragten österreichischen B2B-Marketingverantwortlichen sehen KI-bedingte Veränderungen bei der Suche als wichtige Herausforderung für die nächsten ein bis zwei Jahre.", "DMVÖ, 2026 · österreichische B2B-Befragung (n = 187)"],
@@ -132,8 +201,9 @@ const topics = {
   },
   social: {
     label:'Social-Media-Kanalbetreuung', number:81, source:'Yext · 2024',
-    study:'der Befragten vertrauen einer Marke stärker, wenn sie einen aktiven Social-Media-Auftritt hat.',
+    study:'der Befragten vertrauen einer Marke stärker, wenn sie einen aktiven Auftritt in sozialen Medien hat.',
     goal:'Eine starke, vertrauenswürdige Marke aufbauen.',
+    blindSpot:'Wer im Feed austauschbar bleibt, verschenkt Vertrauen vor dem Erstkontakt.',
     question:'Wie gut baut ihr mit eurem Social-Media-Auftritt heute Vertrauen auf?',
     factors:[
       ["Positionierung & Markenidentität", "Wofür ihr erkennbar seid", "Ein einheitlicher Look und wiederkehrende Themen machen schnell klar, wofür ihr steht."],
@@ -158,57 +228,108 @@ const visibilityRows = [
   ['Anzahl an neuen Kampagnen (Botschaften) pro Jahr', 4,4,6],
   ['Anzahl an Feedbackgesprächen pro Jahr (digital oder bei uns vor Ort)', 3,3,5]
 ];
+const recruitingRows = [
+  ['Digitales Onboarding: Wunschmitarbeiter-Persona und klare Recruiting-Ziele', true,true,true,true],
+  ['Klare Bewerberstrecke mit KI-Kandidaten-Matching für passende Bewerber und weniger Absprünge', true,true,true,true],
+  ['Individuelle 3×3-Recruiting-Creatives und Bewerberansprache', true,true,true,true],
+  ['Meta-Ads-Kampagnenstruktur, Anzeigen-Setup und sauberer Launch', true,true,true,true],
+  ['Automatisierte Bewerberstrecke mit E-Mail- und Excel-Schnittstellen', true,true,true,true],
+  ['Kontinuierliche Optimierung von Zielgruppen, Botschaften und Werbemitteln', true,true,true,true],
+  ['KI-gestützte Bewerberqualifizierung und Qualitätskontrolle direkt im persönlichen HR-Portal', true,true,true,true],
+  ['Persönlicher Ansprechpartner, WhatsApp-Support und inklusive Tool-Lizenzen', true,true,true,true]
+];
 const pitches = {
-  neukunden: {
-    title:'Unser Angebot',
-    subtitle:'Sichtbarkeitskampagne – das digitale, messbare Inserat',
-    rows:visibilityRows,
+  mitarbeiter: {
+    title:'RecruitingPlus: Immer die passende Lösung',
+    subtitle:'Mit RecruitingPlus gewinnt ihr passende Bewerber schneller – mit 3×3-Strategie, HR-Portal und KI-Matching.',
+    rows:recruitingRows,
+    packageLabels:{A:'Eine Kampagne / Stelle',B:'Weitere Kampagnen<br>−50 %',C:'Rundum-sorglos-Paket 1',D:'Rundum-sorglos-Paket 2'},
     prices:{
-      S:[['Einmalige Einrichtung','850,00 €'],['Pro Monat bei 12 Monaten','410,00 €'],['Pro Monat bei 24 Monaten','375,00 €']],
-      M:[['Einmalige Einrichtung','1.400,00 €'],['Pro Monat bei 12 Monaten','760,00 €'],['Pro Monat bei 24 Monaten','700,00 €']],
-      L:[['Einmalige Einrichtung','1.400,00 €'],['Pro Monat bei 12 Monaten','1.070,00 €'],['Pro Monat bei 24 Monaten','990,00 €'],['Pro Monat bei 36 Monaten','950,00 €']]
+      A:{budget:0,setup:2190,monthly:{1:1090},summary:'Eine Kampagne für eine offene Stelle'},
+      B:{budget:0,setup:1095,monthly:{1:545},summary:'Jede weitere Stelle zum halben Preis'},
+      C:{budget:0,setup:0,monthly:{6:2590},summary:'Bis zu 3 Stellen gleichzeitig online'},
+      D:{budget:0,setup:0,monthly:{6:3990},summary:'Bis zu 6 Stellen gleichzeitig online'}
+    },
+    guaranteeHtml:'<strong>ERFOLG 100 % GARANTIERT:</strong> Wenn in den ersten 4 Wochen kein qualifizierter Kandidat gefunden wird, betreuen wir ohne zusätzliche Agenturkosten so lange weiter, bis wir Dein Ziel erreicht haben. Für Dich heißt das: Planbares Recruiting ohne Risiko. Und sollte es nach 8 Wochen immer noch nicht geklappt haben, kannst Du auf Wunsch das gesamte Agenturhonorar zurückfordern.'
+  },
+  neukunden: {
+    title:'Wer dich will, muss dich kennen.',
+    subtitle:'Social-Media-Sichtbarkeitskampagne – das digitale, messbare Inserat',
+    rows:visibilityRows,
+    compactBudget:true,
+    hidePrimaryTerm:true,
+    prices:{
+      S:{budget:100, setup:850, monthly:{36:350, 24:375, 12:410}},
+      M:{budget:200, setup:1400, monthly:{36:650, 24:700, 12:760}},
+      L:{budget:250, setup:1400, monthly:{36:950, 24:990, 12:1070}}
     }
   }
 };
 
 function renderPitch(pitch){
   const packages = Object.keys(pitch.prices);
+  const euros = new Intl.NumberFormat('de-AT', {style:'currency', currency:'EUR'});
   const rows = pitch.rows.map(([label,...values]) => '<tr><th scope="row">'+label+'</th>'+values.map(value => {
     if (typeof value !== 'boolean') return '<td>'+value+'</td>';
     return '<td><span class="'+(value?'pitch-yes':'pitch-no')+'" role="img" aria-label="'+(value?'Enthalten':'Nicht enthalten')+'">'+(value?'✓':'×')+'</span></td>';
   }).join('')+'</tr>').join('');
+  const optionButtons=packages.map(pack=>`<button type="button" class="primary package-trigger" data-package="${pack}" aria-label="${pitch.packageLabels?.[pack]||pack} ansehen" aria-haspopup="dialog" aria-controls="package-investment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9a4 4 0 0 1 8 0M10 15V9a2 2 0 0 1 4 0v4l4 .8a2 2 0 0 1 1.6 2.3l-.5 3.2a2 2 0 0 1-2 1.7h-5.3a2 2 0 0 1-1.6-.8l-3.1-4a1.6 1.6 0 0 1 2.3-2.2l.6 1Z"/></svg></button>`).join('');
+  const comparisonMarkup = pitch.compactComparison ? `
+    <div class="pitch-scroll pitch-services" tabindex="0" role="region" aria-label="Leistungsumfang">
+      <table class="pitch-table"><thead><tr><th scope="col">Leistungsumfang</th><th scope="col">Enthalten</th></tr></thead><tbody>${pitch.rows.map(([label])=>`<tr><th scope="row">${label}</th><td><span class="pitch-yes" role="img" aria-label="Enthalten">✓</span></td></tr>`).join('')}</tbody></table>
+    </div>
+    <div class="pitch-options"><h2>Lösungen</h2>${packages.map((pack,i)=>`<div class="pitch-option"><strong>${pitch.packageLabels[pack]}</strong>${optionButtons.split('</button>')[i]?optionButtons.split('</button>')[i]+'</button>':''}</div>`).join('')}</div>` : `
+    <div class="pitch-scroll" tabindex="0" role="region" aria-label="Paketvergleich"><table class="pitch-table"><thead><tr><th scope="col">Leistungen im Überblick</th>${packages.map(pack=>`<th scope="col">${pitch.packageLabels?.[pack]||pack}</th>`).join('')}</tr></thead><tbody>${rows}</tbody><tfoot><tr><th scope="row">Pakete</th>${optionButtons.replaceAll('<button','<td><button').replaceAll('</button>','</button></td>')}</tr></tfoot></table></div>`;
   stage.innerHTML = `<section class="slide pitch">
     ${intro(pitch.title,pitch.subtitle)}
-    <div class="pitch-scroll" tabindex="0" role="region" aria-label="Paketvergleich">
-      <table class="pitch-table">
-        <thead><tr><th scope="col">Leistungen</th>${packages.map(pack=>`<th scope="col">${pack}</th>`).join('')}</tr></thead>
-        <tbody>${rows}</tbody>
-        <tfoot><tr><th scope="row">Paketpreise</th>${packages.map(pack=>`<td><button type="button" class="primary" data-package="${pack}" aria-label="Preise für Paket ${pack}">Preis ansehen</button></td>`).join('')}</tr></tfoot>
-      </table>
-    </div>
-    <p class="pitch-guarantee"><strong>Preisgarantie bei Paket L:</strong> Keine Erhöhung während der gesamten Vertragslaufzeit.</p>
-    <dialog class="pitch-dialog" aria-labelledby="pitch-package"><h2 id="pitch-package"></h2><p>Monatliche Betreuung inkl. Werbebudget</p><dl></dl><form method="dialog"><button class="quiet" autofocus>Schließen</button></form></dialog>
+    ${comparisonMarkup}
+    <p class="pitch-guarantee">${pitch.guaranteeHtml||`<strong>${pitch.guarantee?'Erfolgsgarantie:':'Preisgarantie:'}</strong> ${pitch.guarantee||'Keine Erhöhung während der gesamten Vertragslaufzeit.'}`}</p>
+    <dialog id="package-investment" class="pitch-dialog" aria-labelledby="pitch-package">
+      <h2 id="pitch-package"></h2>
+      <p class="pitch-budget"></p>
+      <p class="pitch-price"><strong></strong><span>Monatliches Investment bei 36 Monaten Laufzeit</span></p>
+      <dl class="pitch-details"></dl>
+      <form method="dialog"><button class="quiet" autofocus>Schließen</button></form>
+    </dialog>
   </section>`;
   const dialog = stage.querySelector('dialog');
   stage.querySelector('.pitch-table').addEventListener('click', event => {
     const button = event.target.closest('[data-package]');
     if (!button) return;
     const pack = button.dataset.package;
-    dialog.querySelector('h2').textContent = 'Paket '+pack;
-    dialog.querySelector('dl').innerHTML = pitch.prices[pack].map(([label,price])=>`<dt>${label}</dt><dd>${price}</dd>`).join('');
+    const {budget, setup, monthly} = pitch.prices[pack];
+    dialog.querySelector('h2').textContent = pitch.packageLabels?.[pack] || 'Paket '+pack;
+    dialog.querySelector('.pitch-budget').textContent = pitch.packageLabels ? (pitch.prices[pack].summary||'') : (pitch.compactBudget ? `Inklusive ${budget} € Werbebudget` : `Monatliche Betreuung inkl. ${budget} € Werbebudget`);
+    const term = Math.max(...Object.keys(monthly).map(Number));
+    dialog.querySelector('.pitch-price strong').textContent = euros.format(monthly[term]);
+    dialog.querySelector('.pitch-price span').textContent = `Monatliches Investment${term>1?' bei '+term+' Monaten Laufzeit':''}`;
+    dialog.querySelector('dl').innerHTML = `
+      <dt>Einmaliges Investment für die Einrichtung</dt><dd>${euros.format(setup)}</dd>
+      ${Object.keys(monthly).filter(months => !(pitch.hidePrimaryTerm && Number(months)===36)).map(months => `<dt>Pro Monat bei ${months} ${Number(months)===1?'Monat':'Monaten'} Laufzeit</dt><dd>${euros.format(monthly[months])}</dd>`).join('')}
+    `;
     dialog.showModal();
   });
 }
 
-const slideLabels=['Start','Über uns','Studien','Erfolgsfaktoren','Selbsteinschätzung','Angebot'];
+const slideLabels=['Start','Über uns','Studien','Erfolgsfaktoren','Selbsteinschätzung','Paketoptionen'];
 const commonRoutes=['start','agentur','studien'];
+const factorIcons=[
+  '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="m17.5 6.5 2-2"/></svg>',
+  '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="10" r="2.5"/><path d="M3 20c.5-3.3 2.5-5 6-5s5.5 1.7 6 5M15 15c2.8 0 4.5 1.5 5 4"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="m4 10 8-4 8 4-8 4-8-4Z"/><path d="M8 12v5c2.5 2 5.5 2 8 0v-5M20 10v6"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="m4 11 10-5v12L4 14v-3ZM14 9l5-3v12l-5-3M4 14l-2 5h4l2-4"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h5"/></svg>',
+  '<svg viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 9-12h-7l1-8Z"/></svg>'
+];
 const stage=document.querySelector('#stage');
 const steps=document.querySelector('#steps');
 const caption=document.querySelector('#caption');
 const back=document.querySelector('#back');
 const fullscreen=document.querySelector('#fullscreen');
+const shell=document.querySelector('.shell');
 const scores = new Map();
 let proofRotation;
+let selectedTopic='';
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
 const showreel='https://cdn.prod.website-files.com/6787b089bfa84d3ad33daa45%2F6835a86da0fd62d2a589e9f8_showreel_final_lowq%20%281%29-transcode.mp4';
 const teamPhoto='https://compressed-images.genially.com/img/67eaa3fdc983f7001541fe2a/24d4df2d-9dc4-4cbc-9408-f7df72df0188.png/format=webp';
@@ -234,14 +355,18 @@ function intro(title,description=''){
 function render(){
   clearInterval(proofRotation);
   const [page, requestedTopic] = location.hash.slice(1).split('/');
-  const topic = Object.hasOwn(topics,requestedTopic) ? requestedTopic : '';
+  const validTopic=Object.hasOwn(topics,requestedTopic);
+  if(validTopic)selectedTopic=requestedTopic;
+  const isCommonRoute=commonRoutes.includes(page) || !page;
+  const topic=isCommonRoute ? selectedTopic : validTopic ? requestedTopic : '';
   const data=topics[topic];
   const hasPitch=Object.hasOwn(pitches,topic);
   const routes=[...commonRoutes,topic?'faktoren/'+topic:'',topic?'bewertung/'+topic:'',hasPitch?'angebot/'+topic:''];
   const currentRoute=['faktoren','bewertung','angebot'].includes(page) ? page+'/'+topic : page;
   const index=Math.max(0,routes.indexOf(currentRoute || 'start'));
-  caption.textContent='Folie '+(index+1)+' / '+routes.length+' · '+slideLabels[index];
-  steps.innerHTML=slideLabels.map((label,i)=>'<button class="step" data-route="'+routes[i]+'" aria-label="'+label+'" title="'+label+'" '+(index===i?'aria-current="step"':'')+' '+(!routes[i]?'disabled':'')+'>'+(i+1)+'</button>').join('');
+  const slideCount=topic && !hasPitch ? 5 : 6;
+  caption.textContent='Folie '+(index+1)+' / '+slideCount+' · '+slideLabels[index];
+  steps.innerHTML=slideLabels.slice(0,slideCount).map((label,i)=>'<button class="step" data-route="'+routes[i]+'" aria-label="'+label+'" title="'+label+'" '+(index===i?'aria-current="step"':'')+' '+(!routes[i]?'disabled':'')+'>'+(i+1)+'</button>').join('');
   back.disabled=index===0;
   back.dataset.route=index?routes[index-1]:'start';
 
@@ -262,7 +387,7 @@ function render(){
       `<div class="reference-card"><img src="${agencyAsset + file}" alt="${name}"></div>`
     ).join('');
     stage.innerHTML=`<section class="slide about">
-      ${intro('Fokus auf Wirkung.')}
+      ${intro('Das Team an eurer Seite')}
       <div class="about-grid">
         <a class="team" href="https://www.youtube.com/watch?v=iEi0djV90mk&amp;t=5s" target="_blank" rel="noopener" aria-label="Teamvideo auf YouTube ansehen">
           <img alt="Das Team von Matousek &amp; Matousek" src="${teamPhoto}">
@@ -295,24 +420,30 @@ function render(){
     }, 3000);
   }else if(index===2){
     const cards=Object.entries(topics).map(([key,item],i)=>'<button class="study" data-route="faktoren/'+key+'" style="--i:'+i+'"><b>'+item.number+'<small> %</small></b><p>'+item.study+'</p><span class="source">'+item.source+'</span></button>').join('');
-    stage.innerHTML='<section class="slide">'+intro('Sichtbar werden. Relevant bleiben.','Was Kunden und Bewerber heutzutage von dir erwarten')+'<div class="grid studies">'+cards+'</div></section>';
+    stage.innerHTML='<section class="slide">'+intro('Sichtbar werden. Relevant bleiben.','Was Kunden und Bewerber heute von euch erwarten – und wo es aktuell scheitert.')+'<div class="grid studies">'+cards+'</div></section>';
   }else if(index===3){
     const factors = data.factors.map(([title, headline, context, source], i) => {
-      return `<details name="success-factors" style="--i:${i}">
-        <summary>${title}</summary>
-        <div class="factor-insight ${source ? 'study-insight' : ''}">
-          ${source ? '<span class="tag">Studie</span>' : ''}
-          <h2>${headline}</h2>
-          <p>${context}</p>
-          ${source ? `<small class="factor-source">${source}</small>` : ''}
-        </div>
-      </details>`;
+      return `<button type="button" class="factor-card" data-factor="${i}" aria-haspopup="dialog"><span class="factor-icon">${factorIcons[i]}</span><span>${title}</span></button>`;
     }).join('');
-    stage.innerHTML='<section class="slide branch">'+intro('Sechs Erfolgsfaktoren',data.goal)+'<div class="grid factor-list">'+factors+'</div><p class="analysis-note">Jetzt folgt die Live-Analyse. Danach geht es hier mit der Selbsteinschätzung weiter.</p><div class="actions"><a class="primary" href="#bewertung/'+topic+'">Zur Selbsteinschätzung</a><a class="quiet" href="#studien">Zur Themenwahl</a></div></section>';
+    stage.innerHTML='<section class="slide branch">'+intro(data.goal,'Sechs entscheidende Erfolgsfaktoren')+'<div class="grid factor-list">'+factors+'</div><p class="analysis-note">'+data.blindSpot+'</p><div class="actions"><a class="primary" href="#bewertung/'+topic+'">Zur Selbsteinschätzung</a></div><dialog class="factor-dialog" aria-labelledby="factor-dialog-title"><span class="tag">Erfolgsfaktor</span><h2 id="factor-dialog-title"></h2><p id="factor-dialog-copy"></p><small id="factor-dialog-source" class="factor-source"></small><form method="dialog"><button class="quiet">Schließen</button></form></dialog></section>';
+    const factorDialog=stage.querySelector('.factor-dialog');
+    const factorTitle=stage.querySelector('#factor-dialog-title');
+    const factorCopy=stage.querySelector('#factor-dialog-copy');
+    const factorSource=stage.querySelector('#factor-dialog-source');
+    stage.querySelector('.factor-list').addEventListener('click',event=>{
+      const card=event.target.closest('[data-factor]');
+      if(!card)return;
+      const [,headline,context,source]=data.factors[Number(card.dataset.factor)];
+      factorTitle.textContent=headline;
+      factorCopy.textContent=context;
+      factorSource.textContent=source||'';
+      factorSource.hidden=!source;
+      factorDialog.showModal();
+    });
   }else if(index===5){
     renderPitch(pitches[topic]);
   }else{
-    stage.innerHTML='<section class="slide branch">'+intro('Wo siehst du dich selbst?',data.question)+'<div class="score"><div class="dial"><div class="dial-inner"><div id="score-value" class="score-value"></div></div></div><p class="reading" id="reading"></p><div class="track"><input id="score-input" type="range" min="0" max="100" step="1" aria-label="Selbsteinschätzung in Prozent" value="'+(scores.get(topic)??50)+'"></div><div class="scale" aria-hidden="true"><span style="--x:0%">0</span><span style="--x:50%">50</span><span style="--x:85%">85</span><span style="--x:100%">100 %</span></div></div><div class="actions">'+(hasPitch?'<a class="primary" href="#angebot/'+topic+'">Zum Angebot</a>':'')+'<a class="quiet" href="#faktoren/'+topic+'">Zu den Erfolgsfaktoren</a><a class="quiet" href="#studien">Zur Themenwahl</a></div></section>';
+    stage.innerHTML='<section class="slide branch">'+intro('Wo steht ihr heute?',data.question)+'<div class="score"><div class="dial"><div class="dial-inner"><div id="score-value" class="score-value"></div></div></div><p class="reading" id="reading"></p><div class="track"><input id="score-input" type="range" min="0" max="100" step="1" aria-label="Selbsteinschätzung in Prozent" value="'+(scores.get(topic)??50)+'"></div><div class="scale" aria-hidden="true"><span style="--x:0%">0</span><span style="--x:50%">50</span><span style="--x:85%">85</span><span style="--x:100%">100 %</span></div></div><div class="actions">'+(hasPitch?'<a class="primary" href="#angebot/'+topic+'">Lösungen vergleichen</a>':'')+'</div></section>';
     const slider=document.querySelector('#score-input');
     const update=()=>{
       const value=scores.get(topic);
@@ -337,6 +468,7 @@ let position=render();
 addEventListener('hashchange',()=>{
   position=render();
   window.scrollTo(0,0);
+  shell.scrollTop=0;
   stage.querySelector('h1').focus({preventScroll:true});
 });
 document.addEventListener('click',event=>{
@@ -349,14 +481,49 @@ document.addEventListener('keydown',event=>{
   const next=offset && position.routes[position.index+offset];
   if(next){event.preventDefault();location.hash=next}
 });
-fullscreen.hidden=!document.fullscreenEnabled;
+function nativeFullscreenElement(){
+  return document.fullscreenElement || document.webkitFullscreenElement;
+}
+
+function syncFullscreen(){
+  const nativeActive=Boolean(nativeFullscreenElement());
+  const presentationActive=shell.classList.contains('presentation-view');
+  fullscreen.textContent=nativeActive ? 'Vollbild beenden' : presentationActive ? 'Präsentationsmodus beenden' : 'Vollbild';
+  fullscreen.setAttribute('aria-pressed',String(nativeActive || presentationActive));
+}
+
 fullscreen.addEventListener('click',async()=>{
+  if(fullscreen.disabled)return;
+  const leaving=Boolean(nativeFullscreenElement()) || shell.classList.contains('presentation-view');
+  fullscreen.disabled=true;
   try{
-    if(document.fullscreenElement)await document.exitFullscreen();
-    else await document.documentElement.requestFullscreen();
-  }catch{fullscreen.textContent='Vollbild nicht verfügbar'}
+    if(nativeFullscreenElement()){
+      const exit=document.exitFullscreen || document.webkitExitFullscreen;
+      await exit.call(document);
+    }else if(shell.classList.contains('presentation-view')){
+      shell.classList.remove('presentation-view');
+    }else{
+      const root=document.documentElement;
+      if(document.fullscreenEnabled && root.requestFullscreen)await root.requestFullscreen();
+      else if(document.webkitFullscreenEnabled && root.webkitRequestFullscreen)await root.webkitRequestFullscreen();
+      else shell.classList.add('presentation-view');
+    }
+  }catch{
+    if(!leaving && !nativeFullscreenElement())shell.classList.add('presentation-view');
+  }finally{
+    fullscreen.disabled=false;
+    syncFullscreen();
+  }
 });
-document.addEventListener('fullscreenchange',()=>{fullscreen.textContent=document.fullscreenElement?'Vollbild beenden':'Vollbild'});
+document.addEventListener('fullscreenchange',syncFullscreen);
+document.addEventListener('webkitfullscreenchange',syncFullscreen);
+document.addEventListener('keydown',event=>{
+  if(event.key!=='Escape' || stage.querySelector('dialog[open]'))return;
+  if(shell.classList.contains('presentation-view')){
+    shell.classList.remove('presentation-view');
+    syncFullscreen();
+  }
+});
 </script>
 </body>
 </html>
